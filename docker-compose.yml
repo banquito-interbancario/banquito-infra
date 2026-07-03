@@ -98,7 +98,7 @@ services:
     container_name: account-core-service
     restart: unless-stopped
     environment:
-      DB_URL: jdbc:postgresql://${CLOUD_SQL_HOST}:5432/banquito
+      DB_URL: jdbc:postgresql://${CLOUD_SQL_HOST}:5432/banquito_ib
       DB_SCHEMA: account_core
       DB_USER: ${CLOUD_DB_USER}
       DB_PASS: ${CLOUD_DB_PASS}
@@ -129,7 +129,7 @@ services:
     container_name: accounting-service
     restart: unless-stopped
     environment:
-      DB_URL: jdbc:postgresql://${CLOUD_SQL_HOST}:5432/banquito
+      DB_URL: jdbc:postgresql://${CLOUD_SQL_HOST}:5432/banquito_ib
       DB_SCHEMA: accounting
       DB_USER: ${CLOUD_DB_USER}
       DB_PASS: ${CLOUD_DB_PASS}
@@ -147,7 +147,7 @@ services:
     container_name: party-service
     restart: unless-stopped
     environment:
-      DB_URL: "jdbc:mysql://${CLOUD_MYSQL_HOST}:3306/partydb?sslMode=REQUIRED&serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8&allowPublicKeyRetrieval=true"
+      DB_URL: "jdbc:mysql://${CLOUD_MYSQL_HOST}:3306/partydb_ib?sslMode=REQUIRED&serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8&allowPublicKeyRetrieval=true"
       DB_USER: ${CLOUD_MYSQL_USER}
       DB_PASS: ${CLOUD_MYSQL_PASS}
       SERVER_PORT: "8083"
@@ -168,7 +168,7 @@ services:
     container_name: file-reception-service
     restart: unless-stopped
     environment:
-      DB_URL: "jdbc:mysql://${CLOUD_MYSQL_HOST}:3306/filedb?sslMode=REQUIRED&serverTimezone=UTC&allowPublicKeyRetrieval=true"
+      DB_URL: "jdbc:mysql://${CLOUD_MYSQL_HOST}:3306/filedb_ib?sslMode=REQUIRED&serverTimezone=UTC&allowPublicKeyRetrieval=true"
       DB_USER: "${CLOUD_MYSQL_USER}"
       DB_PASS: "${CLOUD_MYSQL_PASS}"
       MONGO_URI: "mongodb+srv://${MONGO_ATLAS_URL}/filedb_ib"
@@ -219,7 +219,7 @@ services:
     container_name: tariff-service
     restart: unless-stopped
     environment:
-      POSTGRES_URL: "jdbc:mysql://${CLOUD_MYSQL_HOST}:3306/tariffdb?sslMode=REQUIRED&serverTimezone=UTC&allowPublicKeyRetrieval=true"
+      POSTGRES_URL: "jdbc:mysql://${CLOUD_MYSQL_HOST}:3306/tariffdb_ib?sslMode=REQUIRED&serverTimezone=UTC&allowPublicKeyRetrieval=true"
       POSTGRES_USER: ${CLOUD_MYSQL_USER}
       POSTGRES_PASSWORD: ${CLOUD_MYSQL_PASS}
       SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.mysql.cj.jdbc.Driver

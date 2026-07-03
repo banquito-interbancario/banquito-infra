@@ -27,4 +27,4 @@ jobs:
         with:
           context: auth
           push: true
-          tags: ghcr.io/banco-banquito/auth-service:latest
+          tags: ghcr.io/banquito-interbancario/auth-service:latest

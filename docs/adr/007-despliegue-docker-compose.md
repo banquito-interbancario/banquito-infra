@@ -8,7 +8,7 @@ El enunciado de esta fase exige Docker Compose (Kubernetes queda diferido al 3er
 
 ## Decisión
 - Todo el stack (13 microservicios, 4 frontends, Kong x2, RabbitMQ, Swagger, Watchtower) se define en un único `docker-compose.yml` en `banquito-infra`, parametrizado con variables de entorno (`.env`, nunca credenciales quemadas — ver bloque de infraestructura).
-- Cada repo de microservicio/frontend tiene su propio pipeline de GitHub Actions que construye y publica su imagen a GHCR (`ghcr.io/banco-banquito/<servicio>`) en cada push a `main`.
+- Cada repo de microservicio/frontend tiene su propio pipeline de GitHub Actions que construye y publica su imagen a GHCR (`ghcr.io/banquito-interbancario/<servicio>`) en cada push a `main`.
 - **Watchtower** corre en la VM y revisa GHCR cada minuto; si encuentra una imagen `:latest` más nueva que la corriendo, recrea el contenedor automáticamente.
 
 ## Por qué Watchtower y no un pipeline de despliegue explícito (ej. SSH + `docker compose pull` por GitHub Actions)

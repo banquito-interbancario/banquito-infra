@@ -14,7 +14,7 @@ jobs:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_KEY }}
-          envs: CLOUD_SQL_HOST,CLOUD_DB_USER,CLOUD_DB_PASS,CLOUD_MYSQL_HOST,CLOUD_MYSQL_USER,CLOUD_MYSQL_PASS,MONGO_ATLAS_URL,RABBITMQ_PASS,JWT_SECRET,JWT_ISS,SMTP_USER,SMTP_HOST,SMTP_PORT,SMTP_PASS,VM_PUBLIC_IP,DOCKER_CONFIG_PATH,GRAFANA_ADMIN_USER,GRAFANA_ADMIN_PASSWORD
+          envs: CLOUD_SQL_HOST,CLOUD_DB_USER,CLOUD_DB_PASS,CLOUD_MYSQL_HOST,CLOUD_MYSQL_USER,CLOUD_MYSQL_PASS,MONGO_ATLAS_URL,KAFKA_BOOTSTRAP_SERVERS,KAFKA_SASL_JAAS_CONFIG,JWT_SECRET,JWT_ISS,SMTP_USER,SMTP_HOST,SMTP_PORT,SMTP_PASS,VM_PUBLIC_IP,DOCKER_CONFIG_PATH,GRAFANA_ADMIN_USER,GRAFANA_ADMIN_PASSWORD
           script: |
             set -e
             cd ~/banquito/banquito-infra
@@ -30,7 +30,8 @@ jobs:
               printf 'CLOUD_MYSQL_USER=%s\n'  "$(printf '%s' "${CLOUD_MYSQL_USER}"  | tr -d '\r\n')"  >> .env
               printf 'CLOUD_MYSQL_PASS=%s\n'  "$(printf '%s' "${CLOUD_MYSQL_PASS}"  | tr -d '\r\n')"  >> .env
               printf 'MONGO_ATLAS_URL=%s\n'   "$(printf '%s' "${MONGO_ATLAS_URL}"   | tr -d '\r\n')"  >> .env
-              printf 'RABBITMQ_PASS=%s\n'     "$(printf '%s' "${RABBITMQ_PASS}"     | tr -d '\r\n')"  >> .env
+              printf 'KAFKA_BOOTSTRAP_SERVERS=%s\n' "$(printf '%s' "${KAFKA_BOOTSTRAP_SERVERS}" | tr -d '\r\n')"  >> .env
+              printf 'KAFKA_SASL_JAAS_CONFIG=%s\n'  "$(printf '%s' "${KAFKA_SASL_JAAS_CONFIG}" | tr -d '\r\n')"  >> .env
               printf 'JWT_SECRET=%s\n'        "$(printf '%s' "${JWT_SECRET}"        | tr -d '\r\n')"  >> .env
               printf 'JWT_ISS=%s\n'           "$(printf '%s' "${JWT_ISS}"           | tr -d '\r\n')"  >> .env
               printf 'SMTP_USER=%s\n'         "$(printf '%s' "${SMTP_USER}"         | tr -d '\r\n')"  >> .env
@@ -78,7 +79,8 @@ jobs:
           CLOUD_MYSQL_USER: ${{ secrets.CLOUD_MYSQL_USER }}
           CLOUD_MYSQL_PASS: ${{ secrets.CLOUD_MYSQL_PASS }}
           MONGO_ATLAS_URL: ${{ secrets.MONGO_ATLAS_URL }}
-          RABBITMQ_PASS: ${{ secrets.RABBITMQ_PASS }}
+          KAFKA_BOOTSTRAP_SERVERS: ${{ secrets.KAFKA_BOOTSTRAP_SERVERS }}
+          KAFKA_SASL_JAAS_CONFIG: ${{ secrets.KAFKA_SASL_JAAS_CONFIG }}
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
           JWT_ISS: ${{ secrets.JWT_ISS }}
           SMTP_USER: ${{ secrets.SMTP_USER }}

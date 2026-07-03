@@ -24,7 +24,7 @@ docker-compose up -d \
   postgres-core postgres-accounting postgres-party \
   postgres-file postgres-tariff \
   mongo-routing mongo-file mongo-clearing \
-  rabbitmq kong-core kong-switch
+  kong-core kong-switch
 
 # Levantar TODO (incluye microservicios y frontends)
 docker-compose up -d
@@ -51,11 +51,11 @@ Para usar tu imagen en lugar del placeholder, define la variable antes del coman
 
 ```bash
 # Ejemplo: Oscar levanta su account-core-service
-ACCOUNT_CORE_IMAGE=ghcr.io/banco-banquito/account-core-service:latest \
+ACCOUNT_CORE_IMAGE=ghcr.io/banquito-interbancario/account-core-service:latest \
 docker-compose up -d account-core-service
 
 # Ejemplo: Bryan levanta su accounting-service
-ACCOUNTING_IMAGE=ghcr.io/banco-banquito/accounting-service:latest \
+ACCOUNTING_IMAGE=ghcr.io/banquito-interbancario/accounting-service:latest \
 docker-compose up -d accounting-service
 ```
 
@@ -79,7 +79,7 @@ docker-compose up -d accounting-service
 También puedes crear un archivo `.env` en la raíz del repo (no lo subas a Git):
 
 ```env
-ACCOUNT_CORE_IMAGE=ghcr.io/banco-banquito/account-core-service:latest
+ACCOUNT_CORE_IMAGE=ghcr.io/banquito-interbancario/account-core-service:latest
 SMTP_PASS=tu-app-password-de-gmail
 ```
 

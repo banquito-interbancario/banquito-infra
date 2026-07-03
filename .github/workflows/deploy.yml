@@ -15,7 +15,7 @@ jobs:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_KEY }}
-          envs: CLOUD_SQL_HOST,CLOUD_DB_USER,CLOUD_DB_PASS,CLOUD_MYSQL_HOST,CLOUD_MYSQL_USER,CLOUD_MYSQL_PASS,MONGO_ATLAS_URL,KAFKA_BOOTSTRAP_SERVERS,KAFKA_SASL_JAAS_CONFIG,JWT_SECRET,JWT_ISS,SMTP_USER,SMTP_HOST,SMTP_PORT,SMTP_PASS,VM_PUBLIC_IP,DOCKER_CONFIG_PATH,GRAFANA_ADMIN_USER,GRAFANA_ADMIN_PASSWORD
+          envs: CLOUD_SQL_HOST,CLOUD_DB_USER,CLOUD_DB_PASS,CLOUD_MYSQL_HOST,CLOUD_MYSQL_USER,CLOUD_MYSQL_PASS,MONGO_ATLAS_URL,KAFKA_BOOTSTRAP_SERVERS,KAFKA_SASL_JAAS_CONFIG,JWT_SECRET,JWT_ISS,SMTP_USER,SMTP_HOST,SMTP_PORT,SMTP_PASS,VM_PUBLIC_IP,DOCKER_CONFIG_PATH,GRAFANA_ADMIN_USER,GRAFANA_ADMIN_PASSWORD,GHCR_USERNAME,GHCR_PAT
           script: |
             set -e
             cd ~/banquito/banquito-infra
@@ -58,6 +58,10 @@ jobs:
             sed -i "s|\${JWT_SECRET}|${JWT_SECRET}|g; s|\${JWT_ISS}|${JWT_ISS}|g" kong/core/kong.yml kong/switch/kong.yml
             echo "[deploy] Kong JWT config resuelto"
 
+            # Login a GHCR: los paquetes que publica GITHUB_TOKEN quedan privados por
+            # defecto, así que la VM necesita credenciales propias para poder hacer pull.
+            echo "${GHCR_PAT}" | docker login ghcr.io -u "${GHCR_USERNAME}" --password-stdin
+
             docker compose -f docker-compose.yml down
             docker compose -f docker-compose.yml up -d
             docker image prune -f
@@ -81,3 +85,5 @@ jobs:
           DOCKER_CONFIG_PATH: ${{ secrets.DOCKER_CONFIG_PATH }}
           GRAFANA_ADMIN_USER: ${{ secrets.GRAFANA_ADMIN_USER }}
           GRAFANA_ADMIN_PASSWORD: ${{ secrets.GRAFANA_ADMIN_PASSWORD }}
+          GHCR_USERNAME: ${{ secrets.GHCR_USERNAME }}
+          GHCR_PAT: ${{ secrets.GHCR_PAT }}

@@ -6,6 +6,7 @@ on:
     paths:
       - 'auth/**'
       - '.github/workflows/build-auth-service.yml'
+  workflow_dispatch: {}
 
 jobs:
   build-and-push:

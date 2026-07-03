@@ -180,6 +180,7 @@ services:
       CUT_OFF_TIME: "18:00"
       APP_CUTOFF_HOUR: "23"
       SERVER_PORT: "8084"
+      CORE_BASE_URL: "http://account-core-service:8081"
       APP_CORE_VALIDATION_ENABLED: "false"
       APP_FORCE_BUSINESS_DAY: "true"
       SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "3"
